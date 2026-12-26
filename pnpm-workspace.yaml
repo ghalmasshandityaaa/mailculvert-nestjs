@@ -1,0 +1,7 @@
+# For development in this folder only; the published package.json asks for `mailculvert` from npm.
+overrides:
+  mailculvert: link:../mailculvert-node
+
+allowBuilds:
+  # Its postinstall (Nest 11) only asks for donations.
+  '@nestjs/core': false

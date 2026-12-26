@@ -1,0 +1,63 @@
+{
+  "name": "mailculvert-nestjs",
+  "version": "0.1.0",
+  "description": "NestJS module for mailculvert: send email through your own free accounts, with quotas and failover.",
+  "keywords": [
+    "nestjs",
+    "nest",
+    "email",
+    "mailer",
+    "smtp",
+    "gmail",
+    "resend",
+    "failover",
+    "quota"
+  ],
+  "license": "Apache-2.0",
+  "author": "Ghalmas Shanditya Putra Agung",
+  "type": "commonjs",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22.13"
+  },
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist',{recursive:true,force:true})\" && tsc",
+    "check": "pnpm build && tsc -p test --noEmit",
+    "test": "pnpm build && tsc -p test && node --test .scratch/test/module.test.mjs",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "mailculvert": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@nestjs/common": "^11.0.0 || ^12.0.0",
+    "@nestjs/core": "^11.0.0 || ^12.0.0",
+    "reflect-metadata": "^0.1.12 || ^0.2.0",
+    "rxjs": "^7.1.0"
+  },
+  "devDependencies": {
+    "@nestjs/common": "^12.7.6",
+    "@nestjs/config": "^12.1.2",
+    "@nestjs/core": "^12.7.6",
+    "@nestjs/testing": "^12.7.6",
+    "@types/node": "^22.20.8",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "typescript": "^7.1.2"
+  }
+}
